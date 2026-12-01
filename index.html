@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="去失物招领柜台，抽一件东西，认识 Vicky。">
+  <title>Vicky After Hours</title>
+  <link rel="stylesheet" href="style.css?v=jersey-dialogue">
+  <script src="app.js?v=jersey-three-seconds" defer></script>
+</head>
+<body>
+<a class="skip" href="#lost">跳到失物招领</a>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="wordmark" href="#home" aria-label="Vicky，回到首页">VICKY<span>.</span></a>
+    <nav aria-label="主导航"><a href="#lost">失物招领</a><a href="#credits">片尾</a></nav>
+    <button class="sound-switch" id="sound" type="button" aria-pressed="false"><span class="sound-meter" aria-hidden="true"><i></i><i></i><i></i></span><span id="sound-label">音效关</span></button>
+  </div>
+</header>
+<main id="home">
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-image" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <h1 id="title" lang="en" tabindex="-1">VICKY<br><span>AFTER</span> HOURS<span class="title-period">.</span></h1>
+      <p>菲奥娜在中国的表妹。出场方式有点特别。</p>
+      <blockquote class="hero-npc" id="hero-npc">“找 Vicky 啊？她人走了，东西倒落了一堆。”</blockquote>
+      <div class="hero-actions">
+        <a class="button primary" id="go-counter" href="#lost">去柜台看看</a>
+        <button class="button outline" id="open-intro"><span class="play-icon" aria-hidden="true"></span> 重播片头</button>
+      </div>
+      <div class="hero-footer" aria-hidden="true"><span>VICKY AFTER HOURS</span><span>00:12</span></div>
+    </div>
+  </section>
+
+  <section class="lost" id="lost" aria-labelledby="lost-title" tabindex="-1">
+    <div class="lost-inner wrap">
+      <div>
+        <span class="small-title" lang="en">LOST &amp; FOUND</span>
+        <h2 id="lost-title">失物招领</h2>
+        <p class="npc-quote">“认出哪一件了？挑一个，我告诉你她把它落在哪儿了。”</p>
+      </div>
+      <div>
+        <div class="counter" id="counter">
+          <div class="counter-items" aria-label="柜台上的失物">
+            <button type="button" data-object="bar" aria-pressed="false"><span class="prop coaster" aria-hidden="true"></span><span>杯垫</span></button>
+            <button type="button" data-object="drums" aria-pressed="false"><span class="prop stick" aria-hidden="true"></span><span>鼓棒</span></button>
+            <button type="button" data-object="dance" aria-pressed="false"><span class="prop ticket" aria-hidden="true"></span><span>入场券</span></button>
+            <button type="button" data-object="ride" aria-pressed="false"><span class="prop bike-key" aria-hidden="true"></span><span>摩托钥匙</span></button>
+            <button type="button" data-object="beach" aria-pressed="false"><span class="prop sunscreen" aria-hidden="true"></span><span>防晒霜</span></button>
+            <button type="button" data-object="pets" aria-pressed="false"><span class="prop paw-tag" aria-hidden="true"></span><span>爪印挂件</span></button>
+            <button type="button" data-object="reading" aria-pressed="false"><span class="prop bookmark" aria-hidden="true"></span><span>书签</span></button>
+            <button type="button" id="jersey" hidden><span class="prop jersey" aria-hidden="true">35</span><span>35 号球衣</span></button>
+          </div>
+        </div>
+        <p class="discovery" id="discovery" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="credits wrap" id="credits">
+    <div><span class="small-title" lang="en">END CREDITS</span><h2>这站我做的。</h2><p class="muted">个人网站构思与出镜 · Vicky</p></div>
+    <button class="button outline" id="replay"><span class="play-icon" aria-hidden="true"></span> 重看片头</button>
+  </footer>
+</main>
+
+<dialog id="intro" aria-labelledby="intro-title">
+  <div class="dialog-top"><h2 id="intro-title" lang="en">VICKY AFTER HOURS</h2><button class="close" aria-label="关闭片头" data-close>×</button></div>
+  <div class="screen" id="intro-screen">
+    <video id="opening-film" controls playsinline preload="none" poster="assets/bathroom.jpg" src="assets/intro-vicky-counter-bell.mp4" aria-label="Vicky 从浴室出场并朝镜头弹烟头的短片"><track kind="captions" label="中文字幕" srclang="zh" src="assets/intro-vicky-counter-bell.vtt" default></video>
+    <div class="door" id="door" aria-hidden="true"><div class="door-leaf"></div></div>
+    <span class="intro-name" id="intro-name" aria-hidden="true">VICKY<span>.</span></span>
+  </div>
+  <div class="arrival-controls" hidden>
+    <button class="button outline" id="arrival-play" type="button" hidden>播放片头</button>
+    <button class="button outline" id="arrival-sound" type="button">开启片头声音</button>
+    <button class="button outline" id="arrival-skip" type="button">跳过片头</button>
+  </div>
+  <div class="dialog-bottom"><p class="muted">Vicky 原声 · 中文字幕</p><button class="button primary" id="go-lost">去失物招领</button></div>
+</dialog>
+
+<dialog id="scene-dialog" aria-labelledby="dialog-title">
+  <div class="dialog-top"><h2 id="dialog-title"></h2><button class="close" aria-label="关闭场景" data-close>×</button></div>
+  <article id="scene-content" class="profile"></article>
+  <div class="dialog-bottom profile-foot"><span class="muted">失物招领</span><button class="button outline" id="back-to-counter" type="button">回柜台</button></div>
+</dialog>
+
+<template id="comic-player">
+  <figure class="comic-player">
+    <div class="comic-screen">
+      <video controls playsinline preload="metadata" muted></video>
+      <span class="comic-hit" aria-hidden="true"></span>
+    </div>
+    <figcaption class="comic-caption"><span></span><button class="button outline comic-replay" type="button">重播短片</button></figcaption>
+  </figure>
+</template>
+
+<template id="profile-bar">
+  <header class="profile-title">
+    <p class="small-title" lang="en">THE BAR</p>
+    <h3>嗨，我是 Vicky。</h3>
+    <p>短片里，我是菲奥娜在中国的表妹。想打听我？坐吧台这边。</p>
+  </header>
+  <div class="profile-notes">
+    <section class="profile-note"><h4>我怎么介绍自己</h4><p>我想让你先看我在做什么。吧台上是量酒器，排练时手里是鼓棒，下了班就去舞池里晃两下。还有夜里的摩托车和白天的海边，去柜台翻翻就知道了。</p></section>
+    <section class="profile-note bar-demo" aria-labelledby="bar-demo-title">
+      <h4 id="bar-demo-title">一杯酒怎么出吧台</h4>
+      <div class="detail-controls" role="group" aria-label="调酒步骤">
+        <button type="button" data-bar-step="0" aria-pressed="true">量酒</button><button type="button" data-bar-step="1" aria-pressed="false">摇壶</button><button type="button" data-bar-step="2" aria-pressed="false">出杯</button>
+      </div>
+      <p id="bar-step-copy" aria-live="polite">量酒器像一个小沙漏。先量好比例，味道才有落点。</p>
+    </section>
+  </div>
+  <blockquote class="profile-clue"><p lang="en">“She’s behind the bar. Tell her she still owes me a lime.”</p><p>她在吧台。顺便提醒她，还欠我一个青柠。</p></blockquote>
+</template>
+
+<template id="profile-drums">
+  <header class="profile-title">
+    <p class="small-title" lang="en">REHEARSAL</p>
+    <h3>先数四拍。</h3>
+    <p>那根鼓棒是我的。四拍以后，你再说。</p>
+  </header>
+  <div class="profile-notes">
+    <section class="profile-note"><h4>排练室里的我</h4><p>我是 Vicky，这一幕的身份是实习鼓手。排练时，我就坐在鼓组和谱架中间。吧台的动作有节奏，到了这里，节奏直接成了我手上要做的事。</p></section>
+    <section class="profile-note rhythm" aria-labelledby="drum-demo-title">
+      <h4 id="drum-demo-title">跟我进拍</h4>
+      <div class="beats" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+      <button class="button outline" type="button" data-rhythm="drums">听四拍示范</button>
+      <p class="rhythm-status muted" aria-live="polite">用网页音效演示数拍。</p>
+    </section>
+  </div>
+  <blockquote class="profile-clue"><p lang="en">“She said she’d be back for this. That was two rehearsals ago.”</p><p>她说会回来拿。那已经是两场排练以前了。</p></blockquote>
+</template>
+
+<template id="profile-dance">
+  <header class="profile-title">
+    <p class="small-title" lang="en">DANCE FLOOR</p>
+    <h3>我下班了。</h3>
+    <p>低音够重就行。别给我排动作。</p>
+  </header>
+  <div class="profile-notes dance-layout">
+    <section class="profile-note"><h4>我说的跳舞</h4><p>就是酒吧里那种跳法。拿着杯子，跟着低音晃肩、点头，动作不用排好。上一幕还在数拍，这一幕听见喜欢的拍子，身体自己就跟上了。</p></section>
+    <section class="profile-note rhythm" aria-labelledby="dance-demo-title">
+      <h4 id="dance-demo-title">切到舞池</h4>
+      <div class="beats" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <button class="button outline" type="button" data-rhythm="dance">听一段舞池低音</button>
+      <p class="rhythm-status muted" aria-live="polite">用网页音效演示舞池节奏。</p>
+    </section>
+  </div>
+  <blockquote class="profile-clue"><p lang="en">“Check the dance floor. She’s off the clock.”</p><p>去舞池看看吧，她下班了。</p></blockquote>
+</template>
+
+<template id="profile-ride">
+  <header class="profile-title">
+    <p class="small-title" lang="en">NIGHT RIDE</p>
+    <h3>今晚走哪条路？</h3>
+    <p>钥匙还我。路灯已经亮了。</p>
+  </header>
+  <div class="profile-notes">
+    <section class="profile-note"><h4>头盔一戴，我就出门。</h4><p>夜里骑摩托，平常熟到不用看的街，换一盏灯就像换了个地方。我喜欢那几秒，橙色车灯亮起来，所有东西都在往后退。</p></section>
+    <section class="profile-note"><h4>拍完就出发</h4><p>先在橙白摩托旁边回个头。下一格，白色摩托开走，街灯一盏一盏从身后掠过去。</p></section>
+  </div>
+  <blockquote class="profile-clue"><p lang="en">“Her keys are here. How is she already gone?”</p><p>钥匙还在我这儿，她怎么已经走了？</p></blockquote>
+</template>
+
+<template id="profile-beach">
+  <header class="profile-title">
+    <p class="small-title" lang="en">DAY OFF AT THE BEACH</p>
+    <h3>今天只管晒太阳。</h3>
+    <p>手机静音，防晒涂好。有事等我晒完再说。</p>
+  </header>
+  <div class="profile-notes">
+    <section class="profile-note"><h4>白天也营业</h4><p>平时在吧台听冰块响，在排练室数拍。到了海边，我可以在沙滩上待半天，只听浪声。</p></section>
+    <section class="profile-note"><h4>有云，也有太阳</h4><p>一格是短发和阴天的海，另一格是长发和落在沙面上的金色阳光。难得两次都没在赶时间。</p></section>
+  </div>
+  <blockquote class="profile-clue"><p lang="en">“She said she’d be back before sunset. She didn’t say which day.”</p><p>她说日落前回来。没说哪天。</p></blockquote>
+</template>
+
+<template id="profile-pets">
+  <header class="profile-title">
+    <p class="small-title" lang="en">OFF THE CLOCK WITH CATS &amp; DOGS</p>
+    <h3>猫狗值班室</h3>
+    <p>我负责举镜头，它们负责抢镜。</p>
+  </header>
+  <div class="profile-notes">
+    <section class="profile-note"><h4>小狗的自拍礼仪</h4><p>我比个耶，它把舌头一吐。这张谁是主角，一眼就知道。</p></section>
+    <section class="profile-note"><h4>灰猫点了个头</h4><p>在草地上给它挠下巴。刚才还瞪着圆眼睛，挠着挠着就眯起来了。</p></section>
+  </div>
+  <blockquote class="profile-clue"><p lang="en">“The dog was ready. The cat has notes.”</p><p>狗已经拍好了。猫说这张还得重来。</p></blockquote>
+</template>
+
+<template id="profile-reading">
+  <header class="profile-title">
+    <p class="small-title" lang="en">ONE MORE PAGE</p>
+    <h3>再看一页。</h3>
+    <p>吧台收工了，我借最后一盏灯把这页看完。</p>
+  </header>
+  <div class="profile-notes">
+    <figure class="reading-illustration">
+      <img src="assets/reading-illustration.jpg" width="960" height="540" alt="蓝衣的 Vicky 坐在打烊后的吧台旁，借着一盏暖灯读书">
+    </figure>
+    <section class="profile-note"><h4>书签又落在这儿了</h4><p>灯调低，书摊开。看到有意思的地方，我会停一下，再翻到下一页。平时那点热闹，等我合上书再说。</p></section>
+  </div>
+  <blockquote class="profile-clue"><p lang="en">“She said one more page. That was a chapter ago.”</p><p>她说再看一页。那已经是一章以前了。</p></blockquote>
+</template>
+
+<dialog id="kd-dialog" aria-labelledby="kd-title">
+  <div class="dialog-top"><h2 id="kd-title">35 号球衣认领事件</h2><button class="close" aria-label="关闭彩蛋" data-close>×</button></div>
+  <div id="kd-film"></div>
+  <p id="kd-transcript" hidden>Vicky：“你想喝我的洗澡水吗？” 杜兰特：“……我就来拿球衣。”</p>
+  <div class="dialog-body kd-card" id="kd-card" hidden>
+    <h3 tabindex="-1">写在 35 号球衣的吊牌上</h3>
+    <p>我开始喜欢 KD，是听到他对妈妈说：“你才是真正的 MVP。”</p>
+    <p>—— Vicky</p>
+    <a class="button outline" href="https://www.youtube.com/watch?v=1KsTO15EkE0" target="_blank" rel="noopener">看 NBA 官方领奖感言</a>
+  </div>
+  <div class="dialog-bottom kd-footer"><button class="button primary" id="kd-next">翻看球衣吊牌</button></div>
+</dialog>
+
+<dialog id="site-ending" aria-labelledby="ending-title">
+  <div class="ending-frame">
+    <div class="ending-stamps" id="ending-stamps" aria-hidden="true"></div>
+    <h2 id="ending-title" lang="en" tabindex="-1" autofocus>VICKY <span>AFTER HOURS<b>.</b></span></h2>
+    <blockquote class="ending-line">“他说我落了一堆东西。<br>其实我是故意的。”</blockquote>
+    <p class="ending-credit">这站我做的。</p>
+  </div>
+  <button class="button outline ending-return" type="button" data-close>回柜台</button>
+</dialog>
+</body>
+</html>
